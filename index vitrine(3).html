@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digitallyz — Sites & Apps Clés en Main · 24-48h</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+    --bg: #050508;
+    --surface: #0d0d14;
+    --surface2: #13131e;
+    --accent: #00f5a0;
+    --accent2: #00c8ff;
+    --accent3: #ff3cac;
+    --text: #f0f0f8;
+    --muted: #6b6b8a;
+    --border: rgba(255,255,255,0.07);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 4rem;
+    background: rgba(5,5,8,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 0.12em;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .logo span { color: var(--accent3); -webkit-text-fill-color: var(--accent3); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: #000 !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 4px;
+    font-weight: 600 !important;
+    transition: transform 0.2s, box-shadow 0.2s !important;
+  }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,245,160,0.35) !important; }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,245,160,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,245,160,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+  }
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(0,245,160,0.12) 0%, transparent 65%);
+    top: -100px; right: -200px;
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite;
+  }
+  .hero-glow2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,200,255,0.08) 0%, transparent 65%);
+    bottom: -100px; left: -150px;
+    pointer-events: none;
+    animation: pulse 8s ease-in-out infinite reverse;
+  }
+  @keyframes pulse { 0%,100%{opacity:0.6;transform:scale(1)} 50%{opacity:1;transform:scale(1.1)} }
+
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    border: 1px solid rgba(0,245,160,0.3);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+    animation: fadeUp 0.8s ease both;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 7px; height: 7px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.92;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero-sub {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 520px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: var(--accent);
+    color: #000;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: none;
+  }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,245,160,0.4); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    background: transparent;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 1rem 2.2rem;
+    border-radius: 6px;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--accent); transform: translateY(-3px); }
+
+  .hero-stats {
+    display: flex; gap: 3rem; margin-top: 4rem;
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.3rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* TICKER */
+  .ticker-wrap {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    overflow: hidden;
+    padding: 0.85rem 0;
+  }
+  .ticker {
+    display: flex;
+    animation: ticker 20s linear infinite;
+    white-space: nowrap;
+  }
+  .ticker-item {
+    display: flex; align-items: center; gap: 2rem;
+    padding: 0 2rem;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  .ticker-item span { color: var(--accent); }
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION COMMONS */
+  section { padding: 8rem 4rem; }
+  .section-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-tag::before {
+    content: '';
+    width: 30px; height: 1px;
+    background: var(--accent);
+  }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 1.5rem;
+  }
+  h2 em {
+    font-style: normal;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* SERVICES */
+  #services { background: var(--surface); }
+  .services-intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 4rem;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .services-desc {
+    max-width: 420px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--surface2);
+    padding: 2.5rem;
+    transition: background 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .service-card:hover { background: #161620; }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    background: rgba(0,245,160,0.08);
+    border: 1px solid rgba(0,245,160,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1.5rem;
+  }
+  .service-card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.7rem;
+    letter-spacing: 0.01em;
+  }
+  .service-card p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .service-tag {
+    margin-top: 1.5rem;
+    display: inline-block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent);
+    border: 1px solid rgba(0,245,160,0.25);
+    padding: 0.25rem 0.7rem;
+    border-radius: 100px;
+    letter-spacing: 0.08em;
+  }
+
+  /* PRIX */
+  #prix { }
+  .prix-header { max-width: 600px; margin-bottom: 4rem; }
+  .prix-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .prix-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    position: relative;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .prix-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4); }
+  .prix-card.featured {
+    border-color: var(--accent);
+    background: linear-gradient(135deg, rgba(0,245,160,0.05) 0%, rgba(0,200,255,0.03) 100%);
+  }
+  .prix-badge {
+    position: absolute;
+    top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 1rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .prix-name {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .prix-amount {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    line-height: 1;
+    margin-bottom: 0.3rem;
+  }
+  .prix-amount span {
+    font-size: 1.5rem;
+    color: var(--muted);
+    vertical-align: super;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+  }
+  .prix-from {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-weight: 300;
+  }
+  .prix-features { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2rem; }
+  .prix-features li {
+    display: flex; align-items: center; gap: 0.8rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+  .prix-features li::before {
+    content: '✓';
+    width: 20px; height: 20px;
+    background: rgba(0,245,160,0.1);
+    border: 1px solid rgba(0,245,160,0.3);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+  .prix-cta {
+    display: block;
+    text-align: center;
+    padding: 0.9rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .prix-cta-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .prix-cta-outline:hover { border-color: var(--accent); color: var(--accent); }
+  .prix-cta-solid {
+    background: var(--accent);
+    color: #000;
+  }
+  .prix-cta-solid:hover { box-shadow: 0 8px 30px rgba(0,245,160,0.4); transform: translateY(-2px); }
+
+  .livraison-banner {
+    margin-top: 3rem;
+    background: linear-gradient(135deg, rgba(0,245,160,0.08), rgba(0,200,255,0.06));
+    border: 1px solid rgba(0,245,160,0.2);
+    border-radius: 12px;
+    padding: 2rem 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .livraison-icon {
+    font-size: 2.5rem;
+    flex-shrink: 0;
+  }
+  .livraison-text h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-bottom: 0.3rem;
+  }
+  .livraison-text p {
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* PORTFOLIO */
+  #portfolio { background: var(--surface); }
+  .portfolio-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+  .portfolio-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+  .portfolio-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+  .portfolio-thumb {
+    height: 200px;
+    background: var(--surface2);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .portfolio-thumb-inner {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 0.1em;
+    opacity: 0.15;
+  }
+  .thumb-barber { background: linear-gradient(135deg, #0d0d0d, #1a1009); }
+  .thumb-barber .portfolio-thumb-inner { color: #d4a54a; }
+  .thumb-barber-overlay {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    gap: 0.5rem;
+  }
+  .barber-logo-mock {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 0.15em;
+    color: #d4a54a;
+  }
+  .barber-sub-mock {
+    font-size: 0.6rem;
+    color: rgba(212,165,74,0.6);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+  }
+  .barber-scissors {
+    font-size: 1.5rem;
+    margin-top: 0.5rem;
+  }
+  .portfolio-label {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: rgba(0,245,160,0.15);
+    border: 1px solid rgba(0,245,160,0.3);
+    color: var(--accent);
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.6rem;
+    border-radius: 100px;
+    font-family: 'Space Mono', monospace;
+  }
+  .portfolio-body { padding: 1.5rem; }
+  .portfolio-body h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.4rem; }
+  .portfolio-body p { font-size: 0.82rem; color: var(--muted); font-weight: 300; line-height: 1.5; }
+  .portfolio-tags {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem;
+  }
+  .ptag {
+    font-size: 0.68rem;
+    font-family: 'Space Mono', monospace;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+  }
+  .portfolio-link {
+    margin-top: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+    color: var(--accent);
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .portfolio-link svg { transition: transform 0.2s; }
+  .portfolio-card:hover .portfolio-link svg { transform: translateX(4px); }
+
+  .more-card {
+    border: 1px dashed rgba(255,255,255,0.1);
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 3rem;
+    text-align: center;
+    background: transparent;
+    transition: border-color 0.3s;
+  }
+  .more-card:hover { border-color: rgba(0,245,160,0.3); }
+  .more-card .plus {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    border: 1px solid rgba(0,245,160,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    color: var(--accent);
+  }
+  .more-card p { font-size: 0.85rem; color: var(--muted); }
+
+  /* PROCESS */
+  #process { }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    margin-top: 3rem;
+  }
+  .process-step {
+    background: var(--surface);
+    padding: 2.5rem 2rem;
+    position: relative;
+  }
+  .step-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 4rem;
+    color: rgba(0,245,160,0.08);
+    line-height: 1;
+    margin-bottom: 1rem;
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+  }
+  .step-icon { font-size: 1.5rem; margin-bottom: 1rem; }
+  .process-step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+  .process-step p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  /* CTA */
+  #contact {
+    background: var(--surface);
+    text-align: center;
+  }
+  .cta-box {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+  .cta-box h2 { font-size: clamp(3rem, 6vw, 5.5rem); }
+  .cta-box p {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 2.5rem;
+  }
+  .cta-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .cta-note {
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    justify-content: center;
+  }
+  .cta-note::before { content: '⚡'; }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.12em;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .footer-copy {
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a {
+    font-size: 0.78rem;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #hero { padding: 7rem 1.5rem 3rem; }
+    .hero-stats { gap: 1.5rem; }
+    footer { padding: 2rem 1.5rem; flex-direction: column; text-align: center; }
+    .services-intro { flex-direction: column; }
+  }
+
+  /* REVEAL ANIMATIONS */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Digital<span>lyz</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#prix">Tarifs</a></li>
+    <li><a href="#portfolio">Portfolio</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Démarrer →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🚀 Livraison garantie en 24–48h</div>
+    <h1>VOTRE<br>BUSINESS<br><em>EN LIGNE.</em></h1>
+    <p class="hero-sub">Sites web & applications sur mesure pour booster votre commerce. Clés en main, à prix imbattable, livrés en 24 à 48 heures.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Lancer mon projet →</a>
+      <a href="#portfolio" class="btn-secondary">Voir les réalisations</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">24h</div>
+        <div class="stat-label">Délai livraison</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">-70%</div>
+        <div class="stat-label">vs agences trad.</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Clé en main</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-item"><span>✦</span> Site Vitrine <span>✦</span> E-Commerce <span>✦</span> Réservation en Ligne <span>✦</span> Application Mobile <span>✦</span> Tableau de Bord <span>✦</span> Refonte Web <span>✦</span> Livraison 24H <span>✦</span> Prix Imbattables <span>✦</span></div>
+    <div class="ticker-item"><span>✦</span> Site Vitrine <span>✦</span> E-Commerce <span>✦</span> Réservation en Ligne <span>✦</span> Application Mobile <span>✦</span> Tableau de Bord <span>✦</span> Refonte Web <span>✦</span> Livraison 24H <span>✦</span> Prix Imbattables <span>✦</span></div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-intro" style="flex-direction:column;align-items:center;text-align:center;">
+    <div>
+      <div class="section-tag reveal" style="justify-content:center;">Ce qu'on fait</div>
+      <h2 class="reveal">NOS<br><em>SOLUTIONS</em></h2>
+    </div>
+    <p class="services-desc reveal" style="max-width:480px;margin:0 auto;">Tout ce dont votre commerce a besoin pour dominer le digital, sans complexité, sans délai, sans se ruiner.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🌐</div>
+      <h3>Site Vitrine Pro</h3>
+      <p>Une présence digitale soignée qui reflète votre image. Design moderne, rapide, optimisé mobile et SEO dès le premier jour.</p>
+      <span class="service-tag">POPULAIRE</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🛒</div>
+      <h3>Boutique E-commerce</h3>
+      <p>Vendez en ligne 24h/24. Gestion produits, paiement sécurisé, livraison automatisée. Votre boutique opérationnelle en 48h.</p>
+      <span class="service-tag">TOP VENTE</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📅</div>
+      <h3>Réservation en Ligne</h3>
+      <p>Calendrier de RDV, rappels SMS/email automatiques, gestion des disponibilités. Parfait pour salons, coaches, praticiens.</p>
+      <span class="service-tag">INCLUS</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📱</div>
+      <h3>Application Mobile</h3>
+      <p>iOS & Android, expérience native ou PWA. Vos clients toujours connectés à votre commerce depuis leur poche.</p>
+      <span class="service-tag">SUR DEVIS</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">📊</div>
+      <h3>Tableau de Bord</h3>
+      <p>Dashboard admin pour gérer vos réservations, clients, revenus et statistiques en temps réel depuis n'importe où.</p>
+      <span class="service-tag">INCLUS</span>
+    </div>
+    <div class="service-card reveal">
+      <div class="service-icon">🔄</div>
+      <h3>Refonte & Migration</h3>
+      <p>Votre site actuel est vieillissant ? On le modernise entièrement en préservant votre contenu, votre SEO et vos clients.</p>
+      <span class="service-tag">RAPIDE</span>
+    </div>
+  </div>
+</section>
+
+<!-- PRIX -->
+<section id="prix">
+  <div class="prix-header">
+    <div class="section-tag reveal">Investissement</div>
+    <h2 class="reveal">PRIX QUI<br><em>DÉCHIRE.</em></h2>
+    <p style="color:var(--muted);font-weight:300;font-size:0.95rem;margin-top:0.5rem;" class="reveal">Pas de mauvaise surprise. Des forfaits clairs, honnêtes, livrés vite.</p>
+  </div>
+  <div class="prix-grid">
+    <!-- Starter -->
+    <div class="prix-card reveal">
+      <div class="prix-name">Starter</div>
+      <div class="prix-amount"><span>à partir de </span>299<span>€</span></div>
+      <p class="prix-from">Site vitrine · 24h de délai</p>
+      <ul class="prix-features">
+        <li>Design sur mesure moderne</li>
+        <li>Jusqu'à 5 pages</li>
+        <li>Formulaire de contact</li>
+        <li>Optimisation SEO de base</li>
+        <li>Compatible mobile 100%</li>
+        <li>Hébergement 1 an inclus</li>
+      </ul>
+      <a href="#contact" class="prix-cta prix-cta-outline">Commander →</a>
+    </div>
+    <!-- Pro -->
+    <div class="prix-card featured reveal">
+      <div class="prix-badge">⚡ Le plus populaire</div>
+      <div class="prix-name">Business</div>
+      <div class="prix-amount"><span>à partir de </span>599<span>€</span></div>
+      <p class="prix-from">Site complet + réservation · 48h</p>
+      <ul class="prix-features">
+        <li>Tout le forfait Starter</li>
+        <li>Pages illimitées</li>
+        <li>Système de réservation en ligne</li>
+        <li>Galerie & témoignages clients</li>
+        <li>Google Maps & avis intégrés</li>
+        <li>Tableau de bord admin</li>
+        <li>Maintenance 3 mois incluse</li>
+      </ul>
+      <a href="#contact" class="prix-cta prix-cta-solid">Commander →</a>
+    </div>
+    <!-- E-commerce -->
+    <div class="prix-card reveal">
+      <div class="prix-name">E-Commerce</div>
+      <div class="prix-amount"><span>à partir de </span>999<span>€</span></div>
+      <p class="prix-from">Boutique complète · 48–72h</p>
+      <ul class="prix-features">
+        <li>Tout le forfait Business</li>
+        <li>Boutique en ligne complète</li>
+        <li>Paiement CB / Stripe / PayPal</li>
+        <li>Gestion des stocks</li>
+        <li>Emails automatiques clients</li>
+        <li>Statistiques de vente</li>
+        <li>Maintenance 6 mois incluse</li>
+      </ul>
+      <a href="#contact" class="prix-cta prix-cta-outline">Commander →</a>
+    </div>
+  </div>
+  <div class="livraison-banner reveal">
+    <div class="livraison-icon">⚡</div>
+    <div class="livraison-text">
+      <h4>Livraison garantie en 24–48h</h4>
+      <p>Votre projet est entre les mains d'experts. Dès validation du brief, le chrono tourne. Résultat garanti ou on retravaille gratuitement.</p>
+    </div>
+    <a href="#contact" class="btn-primary" style="margin-left:auto;flex-shrink:0;">Je veux ça maintenant →</a>
+  </div>
+
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="portfolio-header">
+    <div>
+      <div class="section-tag reveal">Réalisations</div>
+      <h2 class="reveal">NOS <em>PROJETS</em></h2>
+    </div>
+  </div>
+  <div class="portfolio-grid">
+    <!-- Jawss Barber -->
+    <a href="https://portofolio-digitallyz.harisfentyb.workers.dev/" target="_blank" class="portfolio-card reveal">
+      <div class="portfolio-thumb thumb-barber">
+        <div class="portfolio-thumb-inner">JAWSS</div>
+        <div class="thumb-barber-overlay">
+          <div class="barber-logo-mock">JAWSS BARBER®</div>
+          <div class="barber-sub-mock">Volmerange-les-Mines</div>
+          <div class="barber-scissors">✂</div>
+        </div>
+        <span class="portfolio-label">Live</span>
+      </div>
+      <div class="portfolio-body">
+        <h3>Jawss Barber — Salon de Coiffure</h3>
+        <p>Site vitrine complet avec tarifs, galerie équipe, avis Google et calendrier de réservation en ligne en temps réel.</p>
+        <div class="portfolio-tags">
+          <span class="ptag">Réservation</span>
+          <span class="ptag">Tarifs</span>
+          <span class="ptag">Avis clients</span>
+          <span class="ptag">Mobile-first</span>
+        </div>
+        <div class="portfolio-link">
+          Voir le site
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+      </div>
+    </a>
+    <!-- Placeholder 2 -->
+    <div class="portfolio-card reveal" style="opacity:0.5;pointer-events:none;">
+      <div class="portfolio-thumb" style="background:linear-gradient(135deg,#080d14,#0d1a2a);">
+        <div class="portfolio-thumb-inner" style="color:#00c8ff;opacity:0.15;">SHOP</div>
+        <span class="portfolio-label" style="background:rgba(255,60,172,0.15);border-color:rgba(255,60,172,0.3);color:var(--accent3);">Bientôt</span>
+      </div>
+      <div class="portfolio-body">
+        <h3>Boutique E-commerce — Mode</h3>
+        <p>Boutique en ligne avec catalogue produits, paiement Stripe, gestion des stocks et dashboard admin.</p>
+        <div class="portfolio-tags">
+          <span class="ptag">E-commerce</span>
+          <span class="ptag">Paiement</span>
+          <span class="ptag">Admin</span>
+        </div>
+      </div>
+    </div>
+    <!-- More -->
+    <div class="more-card reveal">
+      <div class="plus">+</div>
+      <p style="font-weight:600;color:var(--text);">Votre projet ici</p>
+      <p>Rejoignez nos clients satisfaits. Démarrez votre projet dès aujourd'hui.</p>
+      <a href="#contact" class="btn-primary" style="font-size:0.82rem;padding:0.7rem 1.5rem;">Démarrer →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-tag reveal">Comment ça marche</div>
+  <h2 class="reveal">DE L'IDÉE AU<br><em>LIVE EN 48H</em></h2>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <div class="step-icon">💬</div>
+      <h3>Brief express</h3>
+      <p>On échange sur votre activité, vos besoins et vos goûts. 15 minutes suffisent pour cerner votre projet parfaitement.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">02</div>
+      <div class="step-icon">🎨</div>
+      <h3>Design & Dev</h3>
+      <p>Notre équipe se met immédiatement au travail. Design sur mesure, code propre, optimisations incluses.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">03</div>
+      <div class="step-icon">✅</div>
+      <h3>Validation</h3>
+      <p>On vous présente le résultat. Vos retours sont intégrés en temps réel jusqu'à votre satisfaction totale.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">04</div>
+      <div class="step-icon">🚀</div>
+      <h3>Mise en ligne</h3>
+      <p>Votre domaine configuré, votre site en ligne, votre business boosté. Vous êtes prêt à convertir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section id="contact">
+  <div class="cta-box">
+    <div class="section-tag reveal" style="justify-content:center;">On commence ?</div>
+    <h2 class="reveal">LANCEZ<br>VOTRE<br><em>PROJET.</em></h2>
+    <p class="reveal">Arrêtez de perdre des clients faute de présence en ligne. Votre site professionnel vous attend — livrable dès demain.</p>
+    <div class="cta-actions reveal">
+      <a href="mailto:contact@digitallyz.fr" class="btn-primary">📧 Envoyer un message</a>
+      <a href="https://wa.me/33600000000" class="btn-secondary">💬 WhatsApp</a>
+    </div>
+    <div class="cta-note reveal">Réponse sous 2h · Devis gratuit · Aucun engagement</div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Digitallyz</div>
+  <div class="footer-copy">© 2026 Digitallyz · Sites & Apps clés en main</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#prix">Tarifs</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="mailto:contact@digitallyz.fr">Contact</a>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger sibling reveals
+  document.querySelectorAll('.services-grid, .prix-grid, .portfolio-grid, .process-steps').forEach(parent => {
+    Array.from(parent.children).forEach((child, i) => {
+      if (child.classList.contains('reveal')) {
+        child.style.transitionDelay = (i * 0.08) + 's';
+      }
+    });
+  });
+
+  // Nav highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) current = s.id; });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--accent)' : '';
+    });
+  });
+</script>
+</body>
+</html>
